@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暮らしに生かす生成AI　講座のまとめ</title>
+<meta name="description" content="東部公民館シルバー教室「暮らしに生かす生成AI」（全2回）の内容とプロンプト集">
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --sub:#57606a;
+    --accent:#1d6b6b; --accent-soft:#e6f2f1; --warn:#9a4a00; --warn-soft:#fdf1e4;
+    --line:#e3e0d8;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    font-size:19px;line-height:1.8}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+  header{background:var(--accent);color:#fff;padding:28px 18px 24px}
+  header .wrap{padding-bottom:0}
+  header p{margin:0;font-size:16px;opacity:.9}
+  header h1{margin:6px 0 8px;font-size:28px;line-height:1.4}
+  nav{margin:20px 0 8px}
+  nav a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin-bottom:10px;color:var(--ink);text-decoration:none;font-weight:bold}
+  nav a span{display:block;font-weight:normal;font-size:16px;color:var(--sub)}
+  h2{font-size:24px;margin:44px 0 12px;padding-top:8px;border-top:3px solid var(--accent);line-height:1.5}
+  h2 small{display:block;font-size:16px;color:var(--sub);font-weight:normal}
+  h3{font-size:20px;margin:28px 0 8px;line-height:1.5}
+  p{margin:8px 0}
+  ul,ol{padding-left:1.3em;margin:8px 0}
+  li{margin:6px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .point{background:var(--accent-soft);border-radius:14px;padding:14px 18px;margin:14px 0}
+  .caution{background:var(--warn-soft);border-left:6px solid var(--warn);border-radius:10px;padding:12px 16px;margin:14px 0}
+  .caution strong{color:var(--warn)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+  summary{cursor:pointer;padding:16px 18px;font-weight:bold;font-size:20px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋";display:inline-block;width:1.4em;color:var(--accent)}
+  details[open] summary::before{content:"－"}
+  details .inner{padding:0 18px 12px}
+  .prompt{border-top:1px solid var(--line);padding:14px 0}
+  .prompt:first-child{border-top:none}
+  .prompt .label{font-size:16px;color:var(--sub);font-weight:bold;margin-bottom:4px}
+  .prompt .how{font-size:16px;color:var(--sub);margin:0 0 4px}
+  .prompt .text{margin:0 0 10px}
+  button.copy{font:inherit;font-size:17px;background:#fff;color:var(--accent);border:2px solid var(--accent);
+    border-radius:999px;padding:6px 18px;min-height:44px;cursor:pointer}
+  button.copy.done{background:var(--accent);color:#fff}
+  .note{font-size:16px;color:var(--sub)}
+  .q{display:inline;background:#fff3c4;padding:0 2px;border-radius:3px}
+  a{color:var(--accent)}
+  .top{display:block;text-align:right;font-size:16px;margin-top:8px}
+  footer{margin-top:48px;font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p>東部公民館シルバー教室（2026年12月）</p>
+    <h1>暮らしに生かす生成AI<br>講座のまとめ</h1>
+    <p>家で一人でアプリを開き、困りごとを1つ聞いて、答えをうのみにせず確かめられるように。</p>
+  </div>
+</header>
+
+<div class="wrap">
+<nav id="top" aria-label="目次">
+  <a href="#day1">第1回　生成AIでできること<span>12月1日　ChatGPTを入れて、話しかけてみる</span></a>
+  <a href="#day2">第2回　使うコツと注意点<span>12月8日　Geminiを入れて、確かめ方を知る</span></a>
+  <a href="#prompts">プロンプト集<span>そのまま写して使える、聞き方の例</span></a>
+  <a href="#promise">これからも使っていくために<span>3つの約束</span></a>
+</nav>
+
+<!-- ===== 第1回 ===== -->
+<h2 id="day1">第1回　生成AIでできること<small>2026年12月1日（火）</small></h2>
+
+<h3>1. ChatGPTのアプリを入れる</h3>
+<ul>
+  <li>Androidは「Play ストア」、iPhoneは「App Store」で「ChatGPT」と検索します。</li>
+  <li>提供元（デベロッパ）が<strong>「OpenAI」</strong>になっているものを選びます。</li>
+  <li>Google か Apple のアカウントでログインします。</li>
+</ul>
+<div class="caution"><strong>注意</strong>　似た名前のアプリがたくさんあります。入れる前に、必ず提供元を確かめましょう。</div>
+
+<h3>2. 話しかけてみる</h3>
+<ul>
+  <li>下の入力欄に聞きたいことを書いて、送信ボタン（↑）を押します。</li>
+  <li>同じ質問をしても、人によって、また聞くたびに、答えが少しずつちがいます。</li>
+</ul>
+
+<h3>3. 文字を打たずに使う（音声入力）</h3>
+<ul>
+  <li>ChatGPTの入力欄にあるマイクのボタンを押して話すと、言葉が文字になります。</li>
+  <li>文字を確かめてから送信します。</li>
+</ul>
+<div class="caution"><strong>取り違えに注意</strong>　スマホのキーボードにもマイクのボタンがあります。押したのがChatGPTのマイクかどうか、画面で確かめましょう。</div>
+
+<h3>4. 写真を見せて聞く</h3>
+<ul>
+  <li>花の名前、チラシや手書きメモの文字、リモコンの使い方などを、写真を送って聞けます。</li>
+  <li>無料で送れる写真の枚数には、1日の上限があります。</li>
+</ul>
+
+<h3>5. AIに質問してもらう</h3>
+<div class="card">
+  <p>「私の子どもの頃の思い出を聞き出す質問を、1つずつしてください」</p>
+  <p class="note">答えると、次の質問が返ってきます。「子どもの頃」を「若い頃の仕事」「ふるさと」などに変えてもかまいません。</p>
+</div>
+
+<h3>6. AIは「話し上手な人」</h3>
+<div class="point">
+  次に続く言葉を選びながら、文章を作っています。だから同じ質問でも答えが毎回ちがい、もっともらしくまちがえることもあります。
+</div>
+<a class="top" href="#top">目次へもどる</a>
+
+<!-- ===== 第2回 ===== -->
+<h2 id="day2">第2回　使うコツと注意点<small>2026年12月8日（火）</small></h2>
+
+<h3>1. Geminiのアプリを入れる</h3>
+<ul>
+  <li>「Play ストア」または「App Store」で「Gemini」と検索し、提供元が<strong>「Google」</strong>のものを選びます。</li>
+  <li>Geminiを使うには、Googleアカウントが必要です。</li>
+  <li>Androidのスマホには、最初から入っていることがあります。</li>
+</ul>
+<div class="caution"><strong>取り違えに注意</strong>　ChatGPTとGeminiは画面が似ています。今どちらを開いているか、アイコンと名前で確かめましょう（ChatGPTはOpenAI、GeminiはGoogleのアプリです）。</div>
+
+<h3>2. 同じ写真を2つのAIに見せると</h3>
+<ul>
+  <li>同じ写真に同じ質問をしても、ChatGPTとGeminiで答えがちがうことがあります。</li>
+  <li>前回の受講者がサザンカの写真を見せたところ、「野ばら」と答えが返ってきました。</li>
+</ul>
+<div class="point">AIは、まちがっていても、もっともらしく答えてきます。</div>
+
+<h3>3. 生成AIのしくみ</h3>
+<ul>
+  <li><strong>大量の文章で学習している</strong>：約6年前のGPT-3でも、教科書にして約500万冊分。2年前のLlama 3は、その約30倍です。</li>
+  <li><strong>次の言葉を「くじ」で選ぶ</strong>：「暑いので、冷たい…」の次に来そうな言葉（水、麦茶、ジュース…）を、当たりやすさのちがうくじで選んでつなげています。</li>
+  <li>だから、同じ質問でも答えが少しずつ変わります。</li>
+  <li>言葉の意味が分かっているわけでも、気持ちがあるわけでもありません。答えが正しくないこともあります。</li>
+</ul>
+
+<h3>4. 答えを確かめる方法</h3>
+<div class="card">
+  <p><strong>確かめ方①　AIに聞き返す</strong></p>
+  <ul>
+    <li>本当ですか。確かでないところはどこですか。</li>
+    <li>正しいかどうか、どこで確かめればよいですか。</li>
+    <li>答えのもとになった情報の出どころ（出典）を教えてください。</li>
+    <li>ほかの見方や、反対の意見も教えてください。</li>
+  </ul>
+  <p class="note">答えるのは同じAIです。確かめる手がかりにしましょう。</p>
+</div>
+<div class="card">
+  <p><strong>確かめ方②　AIの外で確かめる</strong></p>
+  <ul>
+    <li>図鑑や、市・会社などの公式のページで調べる</li>
+    <li>Googleレンズで写真を調べ、並んだ似た写真と見比べる</li>
+    <li>お金・健康・手続きのことは、人や窓口に確認する</li>
+  </ul>
+</div>
+
+<h3>5. 声とカメラで話す（Gemini Live）</h3>
+<ul>
+  <li>「Live」のボタンを押すと、声で会話できます。カメラで身の回りのものを映しながら話しかけることもできます。</li>
+  <li>例：「これは何に使う道具ですか？」「このリモコンの使い方を教えて」</li>
+  <li>終わるときは、終了のボタンを押します。</li>
+</ul>
+<div class="caution"><strong>取り違えに注意</strong>　Liveのボタンと、マイク（音声入力）のボタンは別のものです。マイクは話した言葉が文字になるだけ、Liveは声で会話します。</div>
+<div class="caution"><strong>写真や声で使うときの注意</strong>　住所や名前が写ったもの（郵便物、薬の袋、手紙など）は映さない・送らないようにしましょう。</div>
+
+<h3>6. 人のように感じても</h3>
+<div class="point">言葉で受け答えされると、深く理解して気持ちもある人のように感じてしまいます。でも、答えは計算の結果です。AIに人格を求めないようにしましょう。</div>
+
+<h3>7. 使うコツ</h3>
+<div class="card">
+  <p><strong>コツ1　検索と生成AIのちがいを意識する</strong></p>
+  <ul>
+    <li>検索：すでにあるページを探して見せてくれる</li>
+    <li>生成AI：質問に合わせて、新しい文章を作る</li>
+  </ul>
+  <p class="note">最近は両方が組み合わさっていて、境目が見えにくくなっています。</p>
+</div>
+<div class="card">
+  <p><strong>コツ2　くわしく伝える</strong></p>
+  <p>「夕食の献立を考えて」より、「60代の夫婦2人の夕食の献立を考えて。和食中心で、カロリー控えめでお願い」。</p>
+  <p>伝えるとよい5つのこと</p>
+  <ul>
+    <li>だれとして…「料理にくわしい人として」</li>
+    <li>なにを…「夕食の献立を3日分」</li>
+    <li>どんな形で…「箇条書きで、短く」</li>
+    <li>条件…「和食中心、買い物は週に1回」</li>
+    <li>例…「たとえば、肉じゃがのようなもの」</li>
+  </ul>
+</div>
+<div class="card">
+  <p><strong>コツ3　やり取りを重ねる</strong></p>
+  <ul>
+    <li>最初はざっくり聞いてかまいません。</li>
+    <li>思っていた答えとずれていたら、注文を足していきます。</li>
+    <li>何度聞き直しても、相手は人間ではないので気にしなくて大丈夫です。</li>
+    <li>AIに質問してもらうのも効果があります（第1回の「思い出を聞き出す質問」と同じやり方です）。</li>
+  </ul>
+</div>
+<a class="top" href="#top">目次へもどる</a>
+
+<!-- ===== プロンプト集 ===== -->
+<h2 id="prompts">プロンプト集<small>聞き方の例。「写す」を押すとコピーされます。</small></h2>
+<div class="point">
+  <span class="q">【　】</span>の中は、自分に合わせて書きかえてください。<span class="q">【　】</span>の記号は消してかまいません。
+</div>
+
+<div id="prompt-list"></div>
+
+<a class="top" href="#top">目次へもどる</a>
+
+<!-- ===== まとめ ===== -->
+<h2 id="promise">これからも使っていくために</h2>
+<ol>
+  <li>困ったことを1つ、AIに聞いてみる</li>
+  <li>答えをうのみにせず、確かめる</li>
+  <li>個人情報は入れない、写さない</li>
+</ol>
+
+<footer>
+  <p>東部公民館シルバー教室「暮らしに生かす生成AI」（2026年12月1日・8日）の参加者向けのまとめです。講師：竹谷正明</p>
+  <p>アプリの画面やボタンの場所、無料で使える回数は、予告なく変わることがあります。（2026年12月8日時点の内容）</p>
+</footer>
+</div>
+
+<script>
+const PROMPTS = [
+  {title:"毎日の暮らしで聞いてみる", items:[
+    ["食事","冷蔵庫に【大根、豚肉、豆腐】があります。これで作れる夕食のおかずを2つ、作り方も教えてください。"],
+    ["お出かけ","【最寄り駅】から1時間以内で行ける、坂道が少なくゆっくり歩ける日帰りの散歩コースを3つ教えてください。"],
+    ["連絡の文章","【趣味の会】を欠席する連絡文を作ってください。お詫びと、次は参加したい気持ちを入れて、丁寧にお願いします。"],
+    ["お祝いの言葉","就職が決まった【姪】に、LINEで送るお祝いの言葉を、短く2つ作ってください。"],
+    ["家族","【小学3年生】の孫の誕生日に、【5,000円】くらいで贈れるプレゼントを5つ提案してください。"],
+    ["健康","【70代】です。テレビを見ながら座ってできる、足腰の簡単な体操を3つ教えてください。"],
+    ["お礼","近所の方から野菜をいただきました。気を使わせないお礼の品と、渡すときのマナーを教えてください。"],
+    ["地域のお知らせ","自治会の回覧板に載せる【防災訓練】のお知らせを、日時・集合場所・持ち物を入れて200字くらいで作ってください。"],
+    ["買い物","【掃除機】を買い替えたいです。軽くて、操作が簡単なものを選ぶときのポイントを教えてください。"]
+  ]},
+  {title:"困ったときに聞いてみる", items:[
+    ["スマホの使い方","【iPhone】の文字を大きくする方法を、設定画面の開き方から順番に教えてください。"],
+    ["家族からの写真","LINEで家族から届いた写真を、スマホに保存する方法を順番に教えてください。"],
+    ["あやしい連絡","『料金未納のため至急連絡してください』というSMSが届きました。詐欺の可能性はありますか。どうすればよいですか。"],
+    ["植物の手入れ","ベランダの【鉢植え】の葉が黄色くなってきました。考えられる原因と、手入れの方法を教えてください。"],
+    ["食べにくいとき","硬いものが噛みにくくなってきました。やわらかく作れる常備菜を3つ教えてください。"],
+    ["言葉の意味","ニュースで聞いた【リスキリング】という言葉の意味を、例を挙げてやさしく教えてください。"],
+    ["電話で頼むとき","【水道の修理】を電話で頼みます。伝えることを箇条書きにしてください。"],
+    ["手続きの準備","【運転免許の更新】に行く前に、準備しておくものを教えてください。"]
+  ]},
+  {title:"楽しむ・学ぶ", items:[
+    ["趣味","俳句を作っています。【冬の朝】に合う季語を5つと、それぞれの季語を使った作例を教えてください。"],
+    ["頭の体操","日本の歴史やことわざの3択クイズを1問出してください。私が答えたら、正解と解説を教えてから次の問題を出してください。"],
+    ["季節の話題","【冬至】にゆず湯に入るのはなぜですか。孫に説明できるように、やさしく教えてください。"],
+    ["旅行","60代の夫婦で【温泉地】へ1泊2日の旅行をします。坂や階段が少なく、ゆっくり過ごせるプランを作ってください。"],
+    ["孫と遊ぶ","中学生の孫と家で楽しめる、ルールが分かりやすいボードゲームやカードゲームを教えてください。"],
+    ["友人と出かける","友人3人で日帰り旅行に行きます。ゆっくり歩いても無理なく回れるコースと、落ち着いて食事できるお店を教えてください。"]
+  ]},
+  {title:"答えのあとに、続けて聞いてみる", items:[
+    ["","もっとやさしい言葉で、短くしてください。"],
+    ["","【70代】の私に合うように、もう一度考えてください。"],
+    ["","理由も教えてください。"],
+    ["","【2番目】の案を、もう少しくわしく教えてください。"],
+    ["","箇条書きにして、見やすくしてください。"],
+    ["","表にまとめてください。"],
+    ["","ほかの案も、あと3つ出してください。"]
+  ]},
+  {title:"写真で聞いてみる", note:"写真を送ったり、絵を作ったりできる回数には、1日の上限があります。人の顔や、名前・住所が写った写真は送らないようにしましょう。", items:[
+    ["花の名前","散歩で見かけた花です。名前と、花が咲く時期を短く教えてください。","花の写真を撮って送る"],
+    ["チラシを読む","このチラシの大事なところだけを、3行で教えてください。","チラシの写真を撮って送る"],
+    ["機器の使い方","エアコンの暖房タイマーの設定方法を、押す順番に教えてください。","リモコンの写真を撮って送る"],
+    ["手書きメモ","このメモを文字にしてください。読めないところは推測せず［？］と書いてください。","手書きのメモの写真を撮って送る"],
+    ["写真を絵に","この写真を、やさしい水彩画風の絵にしてください。","風景や花の写真を送る"]
+  ]},
+  {title:"答えを確かめる", note:"答えるのは同じAIです。確かめる手がかりにして、大事なことはAIの外でも確かめましょう。", items:[
+    ["","本当ですか。確かでないところはどこですか。"],
+    ["","正しいかどうか、どこで確かめればよいですか。"],
+    ["","答えのもとになった情報の出どころ（出典）を教えてください。"],
+    ["","ほかの見方や、反対の意見も教えてください。"]
+  ]}
+];
+
+const list = document.getElementById("prompt-list");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mark = s => esc(s).replace(/【([^】]*)】/g, '<span class="q">【$1】</span>');
+
+PROMPTS.forEach((sec, si) => {
+  const d = document.createElement("details");
+  if (si === 0) d.open = true;
+  let html = `<summary>${esc(sec.title)}</summary><div class="inner">`;
+  if (sec.note) html += `<p class="note">${esc(sec.note)}</p>`;
+  sec.items.forEach(([label, text, how]) => {
+    html += `<div class="prompt">`;
+    if (label) html += `<div class="label">${esc(label)}</div>`;
+    if (how) html += `<p class="how">（${esc(how)}）</p>`;
+    html += `<p class="text">${mark(text)}</p>`;
+    html += `<button type="button" class="copy" data-text="${esc(text)}">写す</button></div>`;
+  });
+  html += `</div>`;
+  d.innerHTML = html;
+  list.appendChild(d);
+});
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta); return ok;
+}
+list.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const text = b.dataset.text; let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch(err) { ok = fallbackCopy(text); }
+  b.textContent = ok ? "写しました。AIの入力欄に貼り付けてください" : "長押しで選んでコピーしてください";
+  b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "写す"; b.classList.remove("done"); }, 3000);
+});
+</script>
+</body>
+</html>
